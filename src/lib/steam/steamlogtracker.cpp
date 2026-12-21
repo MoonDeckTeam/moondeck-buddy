@@ -167,7 +167,9 @@ SteamLogTracker::SteamLogTracker(std::filesystem::path main_filename, std::files
     : m_debouncer{50}
     , m_main_filename{std::move(main_filename)}
     , m_backup_filename{std::move(backup_filename)}
-    , m_first_entry_time_filter{std::move(first_entry_time_filter)}
+    // Log timestamps only have whole seconds, so drop the milliseconds from the filter time too. Otherwise lines
+    // written in the same second as the filter time (e.g. Steam's logon right after startup) are discarded.
+    , m_first_entry_time_filter{first_entry_time_filter.addMSecs(-first_entry_time_filter.time().msec())}
     , m_time_format{time_format}
 {
     connect(&m_debouncer, &common::StatelessSignalDebouncer::signalOutput, this, &SteamLogTracker::slotCheckLog);
