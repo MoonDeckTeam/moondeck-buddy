@@ -6,9 +6,7 @@
 #include <QFile>
 #include <QFileInfo>
 
-namespace json
-{
-namespace internal
+namespace json::internal
 {
 QString tryPartialReadFromFile(const QString& filepath)
 {
@@ -25,6 +23,7 @@ QString tryPartialReadFromFile(const QString& filepath)
     return {};
 }
 
+// NOLINTNEXTLINE(*-swappable-parameters)
 void saveToFile(const QString& filepath, const QString& value)
 {
     QFile file{filepath};
@@ -48,5 +47,4 @@ void saveToFile(const QString& filepath, const QString& value)
                qUtf8Printable(file.errorString()));
     }
 }
-}  // namespace internal
-}  // namespace json
+}  // namespace json::internal

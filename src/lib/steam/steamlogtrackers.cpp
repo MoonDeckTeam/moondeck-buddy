@@ -32,8 +32,9 @@ SteamLogTrackers::SteamLogTrackers(const std::filesystem::path& logs_dir, const 
             &SteamLogTrackers::signalSteamCurrentUserChanged);
 
     connect(&m_read_timer, &QTimer::timeout, this, &SteamLogTrackers::slotCheckLogs);
+    constexpr int read_interval_ms{500};
     m_read_timer.setSingleShot(true);
-    m_read_timer.setInterval(500);
+    m_read_timer.setInterval(read_interval_ms);
     m_read_timer.start();
 }
 

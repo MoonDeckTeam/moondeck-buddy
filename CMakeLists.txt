@@ -48,7 +48,9 @@ endif()
 #----------------------------------------------------------------------------------------------------------------------
 
 if(ENABLE_CLANG_TIDY)
-    if(NOT MSVC)
+    if(MSVC)
+        message(WARNING "Clang-tidy is not supported with MSVC and will not run!")
+    else()
         message(STATUS "Clang-tidy build is enabled!")
         set(CMAKE_CXX_CLANG_TIDY clang-tidy)
         file(WRITE "${CMAKE_BINARY_DIR}/.clang-tidy" "Checks: '-*,llvm-twine-local'")

@@ -197,6 +197,7 @@ bool SteamHandler::launchApp(const AppId& app_id, const QMap<QString, QString>& 
     return true;
 }
 
+// NOLINTNEXTLINE(*-cognitive-complexity)
 bool SteamHandler::closeApp(const AppId& app_id)
 {
     if (m_app_reapers.contains(app_id))

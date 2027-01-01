@@ -251,16 +251,19 @@ QStringList AppMetadata::getStreamExec() const
 #endif
 }
 
+// NOLINTNEXTLINE(*-static)
 QString AppMetadata::getSharedEnvRegexKey() const
 {
     return QStringLiteral("MoonDeck_EnvRegex_Key");
 }
 
+// NOLINTNEXTLINE(*-static)
 QString AppMetadata::getSharedEnvMapKey() const
 {
     return QStringLiteral("MoonDeck_EnvMap_Key");
 }
 
+// NOLINTNEXTLINE(*-static)
 bool AppMetadata::isGuiEnabled() const
 {
     const auto no_gui_env = qgetenv("NO_GUI");

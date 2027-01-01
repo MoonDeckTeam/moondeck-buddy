@@ -29,7 +29,9 @@ std::optional<unsigned int> getBootTime()
             return std::nullopt;
         }
 
-        boot_time = STAT_GET(stat_info, STAT_SYS_TIME_OF_BOOT, ul_int);
+        const auto* result{procps_stat_get(stat_info, STAT_SYS_TIME_OF_BOOT)};
+        // NOLINTNEXTLINE(*-union-access)
+        boot_time = result != nullptr ? result->result.ul_int : 0;
         procps_stat_unref(&stat_info);
     }
     return boot_time;
@@ -63,6 +65,7 @@ ItemValue getPidItem(const uint pid, const pids_item item, const ItemValue& fall
         return fallback;
     }
 
+    // NOLINTNEXTLINE(*-pointer-arithmetic)
     const auto* head_ptr{result->stacks && result->stacks[0]->head ? result->stacks[0]->head : nullptr};
     if (!head_ptr)
     {
@@ -75,8 +78,9 @@ ItemValue getPidItem(const uint pid, const pids_item item, const ItemValue& fall
 
 uint getParentPid(const uint pid)
 {
-    return getPidItem(pid, PIDS_ID_PPID, 0u,
-                      [](const auto& result) { return result.s_int >= 0 ? static_cast<uint>(result.s_int) : 0u; });
+    return getPidItem(pid, PIDS_ID_PPID, 0U,
+                      // NOLINTNEXTLINE(*-union-access)
+                      [](const auto& result) { return result.s_int >= 0 ? static_cast<uint>(result.s_int) : 0U; });
 }
 
 std::optional<QDateTime> getStartTime(const uint pid)
@@ -91,6 +95,7 @@ std::optional<QDateTime> getStartTime(const uint pid)
                           }
 
                           // Must be 64-bit, otherwise it overflows when the uptime exceeds ~24.8 days
+                          // NOLINTNEXTLINE(*-union-access)
                           const auto milliseconds{static_cast<qint64>(std::round((result.real) * 1000.0))};
                           const auto datetime{QDateTime::fromSecsSinceEpoch(*boot_time)};
                           return datetime.addMSecs(milliseconds);
@@ -124,7 +129,7 @@ std::vector<uint> getPids()
 std::vector<uint> getParentPids(const std::vector<uint>& pids)
 {
     std::vector<uint> parent_pids;
-    std::transform(std::cbegin(pids), std::cend(pids), std::back_inserter(parent_pids), getParentPid);
+    std::ranges::transform(pids, std::back_inserter(parent_pids), getParentPid);
     return parent_pids;
 }
 

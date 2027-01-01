@@ -4,6 +4,9 @@ jobs:
   Formatting:
     uses: ./.github/workflows/formatting.yaml
 
+  ClangTidy:
+    uses: ./.github/workflows/clang-tidy.yaml
+
   Filename:
     uses: ./.github/workflows/filename.yaml
     with:
@@ -34,7 +37,7 @@ jobs:
         shell: cmd
         run: |
           call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
-          cmake -DENABLE_CLANG_TIDY=True -DCMAKE_CXX_COMPILER=cl -DCMAKE_BUILD_TYPE:STRING=Release -B build -G Ninja
+          cmake -DCMAKE_CXX_COMPILER=cl -DCMAKE_BUILD_TYPE:STRING=Release -B build -G Ninja
           cmake --build build
 
       - name: Bundle

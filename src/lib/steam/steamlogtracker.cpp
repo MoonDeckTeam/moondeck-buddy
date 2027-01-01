@@ -11,6 +11,8 @@
 
 namespace
 {
+constexpr int DEBOUNCE_INTERVAL_MS{50};
+
 bool openForReading(QFile& file)
 {
     if (!file.exists())
@@ -164,7 +166,7 @@ QDateTime SteamLogTracker::LogLine::parseTimestamp(const TimeFormat& time_format
 
 SteamLogTracker::SteamLogTracker(std::filesystem::path main_filename, std::filesystem::path backup_filename,
                                  QDateTime first_entry_time_filter, TimeFormat time_format)
-    : m_debouncer{50}
+    : m_debouncer{DEBOUNCE_INTERVAL_MS}
     , m_main_filename{std::move(main_filename)}
     , m_backup_filename{std::move(backup_filename)}
     , m_first_entry_time_filter{std::move(first_entry_time_filter)}

@@ -81,11 +81,13 @@ void LogSettings::init(const QString& filepath)
     qCInfo(lc::utils) << "Log location:" << m_filepath;
 }
 
+// NOLINTNEXTLINE(*-to-static)
 void LogSettings::writeToStdOut(const QStringView view)
 {
     writeToStd(stdout, view);
 }
 
+// NOLINTNEXTLINE(*-to-static)
 void LogSettings::writeToStdErr(const QStringView view)
 {
     writeToStd(stderr, view);

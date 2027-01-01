@@ -14,6 +14,11 @@
 #include "common/loggingcategories.h"
 #include "os/common/nativepcstatehandlerinterface.h"
 
+namespace
+{
+constexpr int MS_PER_SEC{1000};
+}  // namespace
+
 namespace os
 {
 PcStateHandler::PcStateHandler()
@@ -54,7 +59,7 @@ bool PcStateHandler::shutdownPC(const uint grace_period_in_sec)
     {
         Q_EMIT signalShowTrayMessage(
             "Shutdown in progress", "Shutting down in " + QString::number(grace_period_in_sec) + " second(s)",
-            QSystemTrayIcon::MessageIcon::Information, static_cast<int>(grace_period_in_sec) * 1000);
+            QSystemTrayIcon::MessageIcon::Information, static_cast<int>(grace_period_in_sec) * MS_PER_SEC);
         return true;
     }
 
@@ -68,7 +73,7 @@ bool PcStateHandler::restartPC(const uint grace_period_in_sec)
     {
         Q_EMIT signalShowTrayMessage(
             "Restart in progress", "Restarting in " + QString::number(grace_period_in_sec) + " second(s)",
-            QSystemTrayIcon::MessageIcon::Information, static_cast<int>(grace_period_in_sec) * 1000);
+            QSystemTrayIcon::MessageIcon::Information, static_cast<int>(grace_period_in_sec) * MS_PER_SEC);
         return true;
     }
 
@@ -82,7 +87,7 @@ bool PcStateHandler::suspendPC(const uint grace_period_in_sec)
     {
         Q_EMIT signalShowTrayMessage(
             "Suspend in progress", "Suspending in " + QString::number(grace_period_in_sec) + " second(s)",
-            QSystemTrayIcon::MessageIcon::Information, static_cast<int>(grace_period_in_sec) * 1000);
+            QSystemTrayIcon::MessageIcon::Information, static_cast<int>(grace_period_in_sec) * MS_PER_SEC);
         return true;
     }
 
@@ -96,7 +101,7 @@ bool PcStateHandler::hibernatePC(const uint grace_period_in_sec)
     {
         Q_EMIT signalShowTrayMessage(
             "Hibernation in progress", "Hibernating in " + QString::number(grace_period_in_sec) + " second(s)",
-            QSystemTrayIcon::MessageIcon::Information, static_cast<int>(grace_period_in_sec) * 1000);
+            QSystemTrayIcon::MessageIcon::Information, static_cast<int>(grace_period_in_sec) * MS_PER_SEC);
         return true;
     }
 
@@ -111,7 +116,10 @@ bool PcStateHandler::abortPcStateChange()
     if (m_pending_change)
     {
         qCInfo(lc::os) << "State change aborted.";
-        Q_EMIT signalShowTrayMessage("Operation cancelled", "", QSystemTrayIcon::MessageIcon::Information, 3000);
+
+        constexpr int message_timeout_ms{3000};
+        Q_EMIT signalShowTrayMessage("Operation cancelled", "", QSystemTrayIcon::MessageIcon::Information,
+                                     message_timeout_ms);
 
         m_pending_change = {};
         m_state          = enums::PcState::Normal;
@@ -155,7 +163,7 @@ bool PcStateHandler::doChangeState(const uint grace_period_in_sec, const QString
 
     qCInfo(lc::os).nospace().noquote() << "Will " << failed_to_do_entry << " the PC in " << grace_period_in_sec
                                        << " second(s).";
-    m_grace_timer.start(grace_period_in_sec * 1000);
+    m_grace_timer.start(static_cast<int>(grace_period_in_sec * MS_PER_SEC));
 
     m_state = new_state;
     return true;

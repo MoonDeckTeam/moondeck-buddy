@@ -182,6 +182,7 @@ std::optional<SteamId> SteamId::tryConstruct(const QString& original_str, const 
     return SteamId{*universe, *type, account_instance, account_number, static_cast<bool>(parity_bit)};
 }
 
+// NOLINTNEXTLINE(*-swappable-parameters)
 SteamId::SteamId(const Universe& universe, const Type& type, const std::uint32_t account_instance,
                  const std::uint32_t account_number, const bool parity_bit)
     : m_universe{universe}

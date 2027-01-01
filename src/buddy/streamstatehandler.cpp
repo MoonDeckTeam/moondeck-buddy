@@ -29,7 +29,8 @@ enums::StreamState StreamStateHandler::getCurrentState() const
 void StreamStateHandler::slotTransientPcState()
 {
     // Allow MoonDeckStream (if it's still waking up) to have enough time to update heartbeat
-    m_helper_heartbeat.skipTransientBeats(20);
+    constexpr uint beats_to_skip{20};
+    m_helper_heartbeat.skipTransientBeats(beats_to_skip);
 }
 
 void StreamStateHandler::slotHandleProcessStateChanges()

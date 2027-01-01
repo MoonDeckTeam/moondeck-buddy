@@ -9,6 +9,7 @@
 
 namespace
 {
+// NOLINTNEXTLINE(*-avoid-non-const-global-variables)
 volatile sig_atomic_t SIGNALED_CODE{0};
 
 void log_signal()

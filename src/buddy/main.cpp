@@ -24,7 +24,8 @@
 
 namespace
 {
-std::optional<int> parseArguments(int argc, char* argv[], const common::AppMetadata& app_meta)
+// NOLINTNEXTLINE(*-cognitive-complexity)
+std::optional<int> parseArguments(int argc, char** argv, const common::AppMetadata& app_meta)
 {
     std::unique_ptr<QCoreApplication> app;
     if (QCoreApplication::instance() == nullptr)
@@ -165,7 +166,7 @@ std::optional<int> parseArguments(int argc, char* argv[], const common::AppMetad
     return return_code;
 }
 
-std::tuple<int, bool> mainLoop(int argc, char* argv[], const common::AppMetadata& app_meta, const bool gui_enabled)
+std::tuple<int, bool> mainLoop(int argc, char** argv, const common::AppMetadata& app_meta, const bool gui_enabled)
 {
     constexpr int api_version{9};
     bool          restart_into_service{false};
@@ -175,7 +176,7 @@ std::tuple<int, bool> mainLoop(int argc, char* argv[], const common::AppMetadata
                  if (gui_enabled)
                  {
                      auto gui_app = std::make_unique<QApplication>(argc, argv);
-                     gui_app->setQuitOnLastWindowClosed(false);
+                     QApplication::setQuitOnLastWindowClosed(false);
                      return gui_app;
                  }
 
