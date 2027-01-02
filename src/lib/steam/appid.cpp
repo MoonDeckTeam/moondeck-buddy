@@ -126,11 +126,9 @@ bool AppId::isGameId() const
     switch (m_id_type)
     {
         case SteamApp:
-            return false;
         case NonSteamApp:
             return false;
         case ModGameId:
-            return true;
         case ShortcutGameId:
             return true;
     }
@@ -151,7 +149,6 @@ std::uint64_t AppId::getGameId() const
             // See comment in guessAppIdType
             return ::toShortcutGameId(m_id);
         case ModGameId:
-            return m_id;
         case ShortcutGameId:
             return m_id;
     }

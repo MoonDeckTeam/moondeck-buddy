@@ -147,8 +147,7 @@ bool StreamAppRegistrar::isRegistered(const QString& apps_file) const
     // Braces would wrap the array in another array
     const auto apps = root->value("apps").toArray();
     const auto stream_name{m_app_meta.getAppName(common::AppMetadata::App::Stream)};
-    return std::any_of(apps.cbegin(), apps.cend(),
-                       [&stream_name](const QJsonValue& app) { return isStreamApp(app, stream_name); });
+    return std::ranges::any_of(apps, [&stream_name](const QJsonValue& app) { return isStreamApp(app, stream_name); });
 }
 
 bool StreamAppRegistrar::registerApp(const QString& apps_file) const
@@ -165,9 +164,9 @@ bool StreamAppRegistrar::registerApp(const QString& apps_file) const
     const auto command{getStreamCommand(m_app_meta, apps_file)};
 
     // Apollo and Vibepollo fail to load apps without a UUID, while Sunshine has no such thing
-    const bool needs_uuid{root->contains("version")
-                          || std::any_of(original_apps.cbegin(), original_apps.cend(),
-                                         [](const QJsonValue& app) { return app.toObject().contains("uuid"); })};
+    const bool needs_uuid{
+        root->contains("version")
+        || std::ranges::any_of(original_apps, [](const QJsonValue& app) { return app.toObject().contains("uuid"); })};
 
     const auto update_app{[&](QJsonObject app)
                           {
@@ -183,12 +182,12 @@ bool StreamAppRegistrar::registerApp(const QString& apps_file) const
 
     auto apps = original_apps;
     bool found{false};
-    for (qsizetype i = 0; i < apps.size(); ++i)
+    for (auto&& app : apps)
     {
-        if (isStreamApp(apps[i], stream_name))
+        if (isStreamApp(app, stream_name))
         {
-            found   = true;
-            apps[i] = update_app(apps[i].toObject());
+            found = true;
+            app   = update_app(app.toObject());
         }
     }
 

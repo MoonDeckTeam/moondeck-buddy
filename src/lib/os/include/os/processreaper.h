@@ -25,7 +25,7 @@ public:
     static PidsWithData preparePidData(const std::set<uint>& pids, bool with_exec_path = false);
 
     explicit ProcessReaper(const std::set<uint>& pids);
-    explicit ProcessReaper(PidsWithData pids_with_timestamps);
+    explicit ProcessReaper(PidsWithData pids_with_data);
     ~ProcessReaper() override = default;
 
     bool start();

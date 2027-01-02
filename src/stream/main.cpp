@@ -13,6 +13,8 @@
 #include "utils/singleinstanceguard.h"
 #include "utils/unixsignalhandler.h"
 
+namespace
+{
 QMap<QString, QString> getMatchingEnv(const QRegularExpression& regex)
 {
     QMap<QString, QString> captured_env;
@@ -28,6 +30,7 @@ QMap<QString, QString> getMatchingEnv(const QRegularExpression& regex)
 
     return captured_env;
 }
+}  // namespace
 
 // NOLINTNEXTLINE(*-avoid-c-arrays)
 int main(int argc, char* argv[])

@@ -31,6 +31,7 @@ const SteamGameProcessLogTracker::AppIdToPidDataMap& SteamGameProcessLogTracker:
     return m_app_id_to_process_ids;
 }
 
+// NOLINTNEXTLINE(*-cognitive-complexity)
 void SteamGameProcessLogTracker::onLogChanged(const std::vector<LogLine>& new_lines)
 {
     static const auto get_or_create_pid_data{[](AppIdToPidDataMap& container, const AppId& app_id) -> PidDataMap&

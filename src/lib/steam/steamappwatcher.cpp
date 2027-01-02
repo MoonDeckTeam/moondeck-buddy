@@ -80,7 +80,8 @@ SteamAppWatcher::SteamAppWatcher(const SteamProcessTracker& process_tracker, con
 {
     connect(&m_check_timer, &QTimer::timeout, this, &SteamAppWatcher::slotCheckState);
 
-    m_check_timer.setInterval(500);
+    constexpr int check_interval_ms{500};
+    m_check_timer.setInterval(check_interval_ms);
     m_check_timer.setSingleShot(true);
     m_check_timer.start();
 

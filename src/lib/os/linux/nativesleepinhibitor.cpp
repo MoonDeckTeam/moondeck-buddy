@@ -20,11 +20,11 @@ NativeSleepInhibitor::NativeSleepInhibitor(const QString& app_name)
         return;
     }
 
-    const auto method{QStringLiteral("Inhibit")};
-    const auto what{QStringLiteral("idle")};
-    const auto who{app_name};
-    const auto why{QStringLiteral("Gaming Session")};
-    const auto mode{QStringLiteral("block")};
+    const auto  method{QStringLiteral("Inhibit")};
+    const auto  what{QStringLiteral("idle")};
+    const auto& who{app_name};
+    const auto  why{QStringLiteral("Gaming Session")};
+    const auto  mode{QStringLiteral("block")};
 
     const QDBusReply<QDBusUnixFileDescriptor> reply{manager_bus.call(QDBus::Block, method, what, who, why, mode)};
     if (!reply.isValid())

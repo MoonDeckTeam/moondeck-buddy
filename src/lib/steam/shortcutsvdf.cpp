@@ -21,8 +21,8 @@ qsizetype indexOfInsensitive(const QByteArray& data, const QByteArrayView view, 
             break;
         }
 
-        if (const char* needle_ptr{data.data() + from};
-            qstrnicmp(needle_ptr, view.data(), qMin(data.size() - from, view.size())) == 0)
+        if (const auto candidate{QByteArrayView{data}.sliced(from)};
+            qstrnicmp(candidate.data(), view.data(), qMin(candidate.size(), view.size())) == 0)
         {
             break;
         }
@@ -83,14 +83,14 @@ std::optional<std::vector<QString>> scrapeAppNames(const QByteArray& contents)
             }
             from += app_name_view.size() + 1;
 
-            const auto to = contents.indexOf('\0', from);
-            if (to == -1)
+            const auto end = contents.indexOf('\0', from);
+            if (end == -1)
             {
                 qCWarning(lc::steam) << "Out of range error while scraping shortcuts.vdf for appname!";
                 return std::nullopt;
             }
 
-            app_names.emplace_back(QString::fromUtf8(contents.data() + from, to - from));
+            app_names.emplace_back(QString::fromUtf8(QByteArrayView{contents}.sliced(from, end - from)));
         }
     }
     return app_names;
@@ -113,14 +113,14 @@ std::optional<std::vector<QString>> scrapeStartDirs(const QByteArray& contents)
             }
             from += app_name_view.size() + 1;
 
-            const auto to = contents.indexOf('\0', from);
-            if (to == -1)
+            const auto end = contents.indexOf('\0', from);
+            if (end == -1)
             {
                 qCWarning(lc::steam) << "Out of range error while scraping shortcuts.vdf for start dirs!";
                 return std::nullopt;
             }
 
-            app_names.emplace_back(QString::fromUtf8(contents.data() + from, to - from));
+            app_names.emplace_back(QString::fromUtf8(QByteArrayView{contents}.sliced(from, end - from)));
         }
     }
     return app_names;

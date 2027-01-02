@@ -39,7 +39,8 @@ SteamProcessTracker::SteamProcessTracker()
 {
     connect(&m_check_timer, &QTimer::timeout, this, &SteamProcessTracker::slotCheckState);
 
-    m_check_timer.setInterval(1000);
+    constexpr int check_interval_ms{1000};
+    m_check_timer.setInterval(check_interval_ms);
     m_check_timer.setSingleShot(true);
 
     QTimer::singleShot(0, this, &SteamProcessTracker::slotCheckState);

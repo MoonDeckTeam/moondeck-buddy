@@ -86,10 +86,11 @@ SteamContentLogTracker::~SteamContentLogTracker()
 
 SteamContentLogTracker::AppState SteamContentLogTracker::getAppState(const AppId& app_id) const
 {
-    const auto it = m_app_states.find(app_id);
-    return it != std::end(m_app_states) ? it->second : AppState::Stopped;
+    const auto app_it = m_app_states.find(app_id);
+    return app_it != std::end(m_app_states) ? app_it->second : AppState::Stopped;
 }
 
+// NOLINTNEXTLINE(*-cognitive-complexity)
 void SteamContentLogTracker::onLogChanged(const std::vector<LogLine>& new_lines)
 {
     static const auto known_states{[]()
@@ -126,14 +127,14 @@ void SteamContentLogTracker::onLogChanged(const std::vector<LogLine>& new_lines)
             const auto              change_states{match.captured(2).split(',')};
             for (const auto& state : change_states)
             {
-                auto it = known_states.find(state);
-                if (it == std::end(known_states))
+                auto state_it = known_states.find(state);
+                if (state_it == std::end(known_states))
                 {
                     qCWarning(lc::steam) << "Unmapped state for AppID" << app_id->getId() << "found:" << state;
                     continue;
                 }
 
-                mapped_change_states.append(it->second);
+                mapped_change_states.append(state_it->second);
             }
 
             new_change_states[*app_id] = std::move(mapped_change_states);
@@ -144,8 +145,8 @@ void SteamContentLogTracker::onLogChanged(const std::vector<LogLine>& new_lines)
     const auto new_app_states = remapStateChanges(new_change_states);
     for (const auto& [app_id, app_state] : new_app_states)
     {
-        auto it = m_app_states.find(app_id);
-        if (it == std::end(m_app_states))
+        auto app_it = m_app_states.find(app_id);
+        if (app_it == std::end(m_app_states))
         {
             if (app_state == AppState::Stopped)
             {
@@ -160,21 +161,22 @@ void SteamContentLogTracker::onLogChanged(const std::vector<LogLine>& new_lines)
             continue;
         }
 
-        if (it->second == app_state)
+        if (app_it->second == app_state)
         {
             continue;
         }
 
         qCInfo(lc::steam) << "New app state for AppID" << app_id.getId()
-                          << "logged:" << enums::qEnumToString(it->second) << "->" << enums::qEnumToString(app_state);
+                          << "logged:" << enums::qEnumToString(app_it->second) << "->"
+                          << enums::qEnumToString(app_state);
         current_state_changed = true;
         if (app_state == AppState::Stopped)
         {
-            m_app_states.erase(it);
+            m_app_states.erase(app_it);
         }
         else
         {
-            it->second = app_state;
+            app_it->second = app_state;
         }
     }
 

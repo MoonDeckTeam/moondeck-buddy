@@ -6,6 +6,8 @@
 #include "os/networkinfo.h"
 #include "server/restserver.h"
 
+// The functions are kept next to the response types they use instead of a separate anonymous namespace
+// NOLINTBEGIN(misc-use-internal-linkage)
 namespace http_api
 {
 struct ResultResponse
@@ -598,6 +600,7 @@ public:
     }
     ~NotificationTracker() override = default;
 
+    // NOLINTNEXTLINE(*-redundant-access-specifiers)
 public slots:
     void slotSyncData()
     {
@@ -671,6 +674,7 @@ void notifyOnChanges(server::RestServer& server, PcControl& pc_control)
         });
 }
 }  // namespace websocket_api
+// NOLINTEND(misc-use-internal-linkage)
 
 void setupRoutes(server::RestServer& server, server::PairingManager& pairing_manager, PcControl& pc_control,
                  const QString& mac_address_override)

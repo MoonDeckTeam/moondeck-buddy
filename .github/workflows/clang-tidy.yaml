@@ -1,0 +1,23 @@
+name: Clang-tidy check
+on: [workflow_call]
+jobs:
+  ClangTidy:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Install packages
+        run: sudo apt-get update && sudo apt-get install clang-tidy ninja-build libproc2-dev libxrandr-dev qt6-base-dev qt6-httpserver-dev qt6-websockets-dev
+
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Clang-tidy version
+        run: clang-tidy --version
+
+      - name: Configure
+        run: cmake -DENABLE_CLANG_TIDY=True -DCMAKE_BUILD_TYPE:STRING=Release -B build -G Ninja
+
+      - name: Clang-tidy check
+        # Keep going after errors to report all of them at once
+        run: cmake --build build -- -k 0

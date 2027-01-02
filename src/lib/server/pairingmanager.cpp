@@ -55,7 +55,7 @@ bool PairingManager::startPairing(const QString& id, const QString& hashed_id)
         return false;
     }
 
-    m_pairing_data = {id, hashed_id};
+    m_pairing_data = {.m_id = id, .m_hashed_id = hashed_id};
     Q_EMIT signalRequestUserInputForPairing();
     return true;
 }
